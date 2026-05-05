@@ -1,0 +1,68 @@
+[
+  {
+    "name": "rule_expert",
+    "num_episodes": 20,
+    "mean_collisions": 0.0,
+    "mean_steps": 300.0,
+    "mean_reward": 5.818000000000009,
+    "mean_near_obstacle_count": 18.75,
+    "mean_inference_ms": 0.001020510991414388,
+    "action_counts": {
+      "forward": 3591,
+      "turn_left": 1128,
+      "turn_right": 1281,
+      "backward": 0
+    },
+    "action_distribution": {
+      "forward": 0.5985,
+      "turn_left": 0.188,
+      "turn_right": 0.2135,
+      "backward": 0.0
+    },
+    "forward_ratio": 0.5985
+  },
+  {
+    "name": "behavior_cloning",
+    "num_episodes": 20,
+    "mean_collisions": 0.0,
+    "mean_steps": 300.0,
+    "mean_reward": 2.8100000000000116,
+    "mean_near_obstacle_count": 26.65,
+    "mean_inference_ms": 0.1482056776682536,
+    "action_counts": {
+      "forward": 3505,
+      "turn_left": 1174,
+      "turn_right": 1321,
+      "backward": 0
+    },
+    "action_distribution": {
+      "forward": 0.5841666666666666,
+      "turn_left": 0.19566666666666666,
+      "turn_right": 0.22016666666666668,
+      "backward": 0.0
+    },
+    "forward_ratio": 0.5841666666666666
+  },
+  {
+    "name": "ppo",
+    "num_episodes": 20,
+    "mean_collisions": 0.0,
+    "mean_steps": 300.0,
+    "mean_reward": 10.792000000000028,
+    "mean_near_obstacle_count": 24.95,
+    "mean_inference_ms": 0.39369722207387287,
+    "action_counts": {
+      "forward": 5459,
+      "turn_left": 541,
+      "turn_right": 0,
+      "backward": 0
+    },
+    "action_distribution": {
+      "forward": 0.9098333333333334,
+      "turn_left": 0.09016666666666667,
+      "turn_right": 0.0,
+      "backward": 0.0
+    },
+    "forward_ratio": 0.9098333333333334
+  }
+]

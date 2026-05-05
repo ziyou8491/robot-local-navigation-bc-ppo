@@ -1,0 +1,7 @@
+numpy==2.2.6
+matplotlib==3.10.9
+pandas==2.3.3
+tqdm==4.67.3
+gymnasium==1.2.3
+stable-baselines3==2.8.0
+rich==14.0.0
