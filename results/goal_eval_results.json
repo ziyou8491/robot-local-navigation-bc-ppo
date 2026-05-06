@@ -8,7 +8,7 @@
     "mean_steps": 130.75,
     "mean_reward": 18.601569479890166,
     "mean_near_obstacle_count": 35.9,
-    "mean_inference_ms": 0.0019444355684911066,
+    "mean_inference_ms": 0.0024078076791980286,
     "action_counts": {
       "forward": 2265,
       "turn_left": 152,
@@ -32,7 +32,7 @@
     "mean_steps": 238.55,
     "mean_reward": -1.5513570476323366,
     "mean_near_obstacle_count": 63.65,
-    "mean_inference_ms": 0.12117578097357737,
+    "mean_inference_ms": 0.14012366610664437,
     "action_counts": {
       "forward": 3093,
       "turn_left": 728,
@@ -56,7 +56,7 @@
     "mean_steps": 126.7,
     "mean_reward": 21.494526953529565,
     "mean_near_obstacle_count": 2.4,
-    "mean_inference_ms": 0.33632814522232746,
+    "mean_inference_ms": 0.36761761010848454,
     "action_counts": {
       "forward": 764,
       "turn_left": 866,

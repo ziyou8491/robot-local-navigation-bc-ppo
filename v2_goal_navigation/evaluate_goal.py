@@ -7,7 +7,7 @@ import torch
 from tqdm import tqdm
 
 from goal_nav_env import GoalNavEnv
-from goal_expert_policy import goal_expert_policy
+from goal_expert_policy_advance import goal_expert_policy
 from train_goal_bc import BCPolicy
 
 
@@ -113,7 +113,7 @@ def evaluate_policy(policy_fn, num_episodes=20, name="policy"):
 
 def load_bc_policy(model_path=None):
     if model_path is None:
-        model_path = MODELS_DIR / "goal_bc_policy.pt"
+        model_path = MODELS_DIR / "goal_bc_policy_advance.pt"
 
     if not Path(model_path).exists():
         raise FileNotFoundError(f"BC model not found: {model_path}")

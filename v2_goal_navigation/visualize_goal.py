@@ -6,7 +6,7 @@ import torch
 from stable_baselines3 import PPO
 
 from goal_nav_env import GoalNavEnv
-from goal_expert_policy import goal_expert_policy
+from goal_expert_policy_advance import goal_expert_policy
 from train_goal_bc import BCPolicy
 
 
@@ -20,7 +20,7 @@ ACTION_DIM = 4
 
 def load_bc_policy(model_path=None):
     if model_path is None:
-        model_path = MODELS_DIR / "goal_bc_policy.pt"
+        model_path = MODELS_DIR / "goal_bc_policy_advance.pt"
 
     if not Path(model_path).exists():
         raise FileNotFoundError(f"BC model not found: {model_path}")
@@ -122,10 +122,10 @@ def rollout_and_plot(policy_fn, name, seed=42, filename="trajectory.png"):
 def main():
     seed = 22
 
-    rollout_and_plot(goal_expert_policy, "Rule Expert", seed, "goal_trajectory_expert.png")
+    rollout_and_plot(goal_expert_policy, "Rule Expert", seed, "goal_trajectory_expert_advance.png")
 
     bc_policy = load_bc_policy()
-    rollout_and_plot(bc_policy, "Behavior Cloning", seed, "goal_trajectory_bc.png")
+    rollout_and_plot(bc_policy, "Behavior Cloning", seed, "goal_trajectory_bc_advance.png")
 
     ppo_policy = load_ppo_policy()
     if ppo_policy is not None:
