@@ -105,31 +105,31 @@ rich
 cd v2_goal_navigation
 ```
 
-### 4.1 收集专家数据
+### 3.1 收集专家数据
 
 ```bash
 python collect_goal_expert_data.py
 ```
 
-### 4.2 训练 Behavior Cloning
+### 3.2 训练 Behavior Cloning
 
 ```bash
 python train_goal_bc.py
 ```
 
-### 4.3 训练 PPO
+### 3.3 训练 PPO
 
 ```bash
 python train_goal_ppo.py
 ```
 
-### 4.4 评估策略
+### 3.4 评估策略
 
 ```bash
 python evaluate_goal.py
 ```
 
-### 4.5 可视化轨迹
+### 3.5 可视化轨迹
 
 ```bash
 python visualize_goal.py
@@ -137,7 +137,7 @@ python visualize_goal.py
 
 ---
 
-## 5. 当前结果
+## 4. 当前结果
 
 在 v1 版本中，Rule-based Expert 和 Behavior Cloning 策略 以及PPO均可以在测试环境中实现基本无碰撞运行。由于BC原本就是学习Expert的obs和action的映射，因此在Expert比较简单或者BC网络相对强的时候，二者表现很类似，PPO则因为与环境交互以及优化reward而表现不一样。Expert和BC容易因为障碍物而反复地左右转，PPO则是因为给了前进更多的reward而倾向于走出了一条长路径。更详细的分析在v2的环境目标下更有区别。
 
@@ -147,9 +147,9 @@ python visualize_goal.py
 results/
 ```
 
-<img src="results/trajectory_expert.png" width="180">
-<img src="results/trajectory_bc.png" width="180">
-<img src="results/trajectory_ppo.png" width="180">
+<img src="results/trajectory_expert.png" width="280">
+<img src="results/trajectory_bc.png" width="280">
+<img src="results/trajectory_ppo.png" width="280">
 
 在v2版本中，加入导航目标后三者的表现更有差异化。当Expert使用很简单的逻辑（当前左右有障碍物则触发转向，再朝目标方向前进），容易被障碍物“吸住”在附近区域反复左右转。与此同时PPO则是可以有更高的成功率到达目标区域。
 | Policy | Success Rate | Final Goal Dist | Mean Collisions | Mean Reward | Mean Steps | Forward Ratio | Near-obstacle Count | Inference Latency |
@@ -158,9 +158,9 @@ results/
 | behavior_cloning | 0.200 | 2.991 | 0.000 | -19.653 | 247.2 | 0.069 | 121.0 | 0.1245 ms |
 | ppo | 0.700 | 1.002 | 0.000 | 21.495 | 126.7 | 0.301 | 2.4 | 0.3402 ms |
 
-<img src="results/goal_trajectory_expert.png" width="180">
-<img src="results/goal_trajectory_bc.png" width="180">
-<img src="results/goal_trajectory_ppo.png" width="180">
+<img src="results/goal_trajectory_expert.png" width="280">
+<img src="results/goal_trajectory_bc.png" width="280">
+<img src="results/goal_trajectory_ppo.png" width="280">
 
 在调整了expert的策略之后（避障的时候不只是转向还多出来向前移动一段距离用来逃脱障碍物区域），expert以及重新训练的BC都表现不一样了。Expert的成功率有了显著提高，同时也带动了BC提高成功率，但是Expert相比之前多了避障模式的内部状态并没有被BC的网络作为obs捕捉，因此同样的数据量和网络配置不足以让BC学好，这也体现了BC受专家数据限制上限的特点。
 
@@ -170,14 +170,14 @@ results/
 | behavior_cloning | 0.350 | 4.376 | 0.000 | -1.551 | 238.6 | 0.648 | 63.6 | 0.1401 ms |
 | ppo | 0.700 | 1.002 | 0.000 | 21.495 | 126.7 | 0.301 | 2.4 | 0.3676 ms |
 
-<img src="results/goal_trajectory_expert_advance.png" width="180">
-<img src="results/goal_trajectory_bc_advance.png" width="180">
-<img src="results/goal_trajectory_ppo.png" width="180">
+<img src="results/goal_trajectory_expert_advance.png" width="280">
+<img src="results/goal_trajectory_bc_advance.png" width="280">
+<img src="results/goal_trajectory_ppo.png" width="280">
 
 
 ---
 
-## 6. 后续计划
+## 5. 后续计划
 
 下一版本计划接入ROS2作为策略部署到更复杂的仿真环境中完成闭环。本项目并非着重优化网络，而且不同的仿真环境中expert的设置比较customized，因此提升BC的效果来接近expert仅作为可选。
 
